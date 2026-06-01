@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.venv
+venv/
+*.h5
+*.pkl
+*.zip
+data/raw/*.csv
+mlruns/
+.DS_Store
+*.egg-info/
+.pytest_cache/
+train.csv
+train.csv

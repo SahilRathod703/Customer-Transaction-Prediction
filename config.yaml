@@ -1,0 +1,96 @@
+project:
+  name: "Customer Transaction Prediction System"
+  version: "1.0.0"
+  description: "Banking ML system to predict customer transaction likelihood"
+
+data:
+  raw_train: "data/raw/train.csv"
+  raw_test: "data/raw/test.csv"
+  processed_train: "data/processed/train_processed.csv"
+  processed_test: "data/processed/test_processed.csv"
+  target_column: "target"
+  id_column: "ID_code"
+  n_features: 200
+  test_size: 0.2
+  random_state: 42
+
+preprocessing:
+  variance_threshold: 0.01
+  correlation_threshold: 0.95
+  outlier_method: "iqr"  # iqr or zscore
+  outlier_threshold: 3.0
+  scaling_method: "standard"  # standard, minmax, robust
+
+feature_engineering:
+  pca_components: 50
+  statistical_features: true
+  variance_threshold: true
+  feature_importance_threshold: 0.001
+
+imbalance:
+  methods:
+    - "original"
+    - "smote"
+    - "adasyn"
+  smote_k_neighbors: 5
+  sampling_strategy: "auto"
+
+models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    random_state: 42
+
+  random_forest:
+    n_estimators: 300
+    max_depth: 10
+    min_samples_split: 5
+    random_state: 42
+    n_jobs: -1
+
+  extra_trees:
+    n_estimators: 300
+    max_depth: 10
+    random_state: 42
+    n_jobs: -1
+
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    eval_metric: "auc"
+
+  lightgbm:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    num_leaves: 31
+    random_state: 42
+    n_jobs: -1
+    verbose: -1
+
+  catboost:
+    iterations: 300
+    depth: 6
+    learning_rate: 0.05
+    random_state: 42
+    verbose: 0
+
+training:
+  cv_folds: 5
+  scoring: "roc_auc"
+  early_stopping_rounds: 50
+
+paths:
+  models: "models/saved"
+  reports: "reports"
+  figures: "reports/figures"
+  metrics: "reports/metrics"
+
+app:
+  title: "Customer Transaction Predictor"
+  theme: "banking"
+  max_upload_size_mb: 50

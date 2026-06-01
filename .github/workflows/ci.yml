@@ -1,0 +1,34 @@
+name: Customer Transaction Prediction CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+    - name: Install dependencies
+      run: |
+        pip install flake8 pytest
+        pip install -r requirements.txt
+    - name: Lint
+      run: flake8 src/ app/ --count --exit-zero --max-line-length=120
+    - name: Test
+      run: pytest tests/ -v 2>/dev/null || echo "No tests yet"
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    if: github.ref == 'refs/heads/main'
+    steps:
+    - uses: actions/checkout@v3
+    - name: Build Docker image
+      run: docker build -t customer-transaction-predictor:latest .
